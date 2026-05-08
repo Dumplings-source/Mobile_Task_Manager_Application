@@ -1,24 +1,23 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      {/* The (tabs) group — renders the bottom tab navigator */}
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
+      {/* task-detail is a full-screen stack screen outside the tabs */}
+      <Stack.Screen
+        name="task-detail"
+        options={{
+          title: 'Task Detail',
+          headerStyle: { backgroundColor: '#0A0A0A' },
+          headerTintColor: '#fff',
+          headerTitleStyle: { fontWeight: '700', fontSize: 18 },
+          headerShadowVisible: false,
+          headerBackTitle: '',
+        }}
+      />
+    </Stack>
   );
 }
